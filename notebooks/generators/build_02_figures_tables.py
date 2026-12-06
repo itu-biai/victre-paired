@@ -874,9 +874,9 @@ if need("tabS1_classical_density", EM):
 
 # ------------------------------------------------------------ S2: geometry constants
 rows = [("Views", f"{NV}, uniform over $\\pm{ANG:g}^\\circ$"), ("Source to centre of rotation / detector", f"{SIDc:g} / {SDDc:g} mm"),
-        ("Detector", f"{DETR} $\\times$ {DETC} binned pixels of {PIX:.2f} mm"), ("Volume grid", f"$S \\times {VOLR} \\times {VOLC}$, {PIX:.2f} $\\times$ {PIX:.2f} $\\times$ 1 mm"),
+        ("Detector", f"{DETR} $\\times$ {DETC} binned pixels of {PIX:.2f} mm"), ("Volume grid", f"$S \\times {VOLR} \\times {VOLC}$ voxels of 1 $\\times$ {PIX:.2f} $\\times$ {PIX:.2f} mm"),
         ("OS-SART for $x_\\mathrm{ref}$", f"{CFGJ.get('sart_iterations', 10)} iterations $\\times$ {CFGJ.get('sart_subsets', 5)} subsets, non-negative, "
-                                         f"{CFGJ.get('sart_depth_margin_slices', 8)} margin slices above and below")]
+                                         f"{CFGJ.get('sart_depth_margin_slices', 8)} extra slices above and below, removed afterwards")]
 rows += [(f"{DNAME[dn]}, slices and $\\Delta$", f"{SLC[dn]}, {DELTA[dn]:.3f} mm") for dn in DENS]
 rows += [("$\\Delta$ from the trial's code", f"20.0 mm breast height minus 0.5 mm (half the thickness of the protective cover), giving {DELTA_PUB:.3f} mm")]
 write_table("tabS2_geometry", "dataset_generate.py, config.json",
