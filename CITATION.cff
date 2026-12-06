@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code or the VICTRE-Paired dataset, please cite the Data Descriptor and the VICTRE sources it is derived from."
+title: "VICTRE-Paired: code for generating and validating a multi-dose Monte Carlo digital breast tomosynthesis dataset with paired reference volumes"
+type: software
+license: MIT
+version: 1.0.0
+repository-code: "https://github.com/itu-biai/victre-paired"
+url: "https://huggingface.co/datasets/yusuf-talha/victre-paired"
+keywords:
+  - digital breast tomosynthesis
+  - limited-angle reconstruction
+  - low-dose imaging
+  - VICTRE
+  - dataset
+authors:
+  - family-names: Basak
+    given-names: Yusuf Talha
+    affiliation: "Istanbul Technical University"
+    email: basaky21@itu.edu.tr
+  - family-names: Unal
+    given-names: Mehmet Ozan
+    affiliation: "Istanbul Technical University"
+  - family-names: Ertas
+    given-names: Metin
+    affiliation: "Istanbul Technical University"
+  - family-names: Yildirim
+    given-names: Isa
+    affiliation: "Istanbul Technical University"

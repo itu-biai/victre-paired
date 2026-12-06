@@ -6,7 +6,7 @@ built from the VICTRE in silico imaging trial.
 > Y. T. Basak, M. O. Unal, M. Ertas, I. Yildirim. *A multi-dose Monte Carlo digital breast tomosynthesis dataset
 > with paired reference volumes.* Data Descriptor, submitted to Scientific Data (2026).
 
-- **Data:** repository and DOI are given in the Data Descriptor.
+- **Data:** [huggingface.co/datasets/yusuf-talha/victre-paired](https://huggingface.co/datasets/yusuf-talha/victre-paired) (CC BY 4.0). The DOI is given in the Data Descriptor.
 - **Source:** VICTRE trial on The Cancer Imaging Archive (CC BY 3.0) and lesion locations from
   [DIDSR/VICTRE](https://github.com/DIDSR/VICTRE).
 
@@ -64,7 +64,7 @@ written to `config.json` in the output folder.
 ## Citation
 
 If you use the dataset or the code, please cite the Data Descriptor above (the full reference will be added on
-publication) and the VICTRE sources it is derived from.
+publication) and the VICTRE sources it is derived from. `CITATION.cff` gives the citation of the code.
 
 ## Licence
 
