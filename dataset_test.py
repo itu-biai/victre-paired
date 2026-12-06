@@ -271,6 +271,8 @@ def main() -> None:
             # 0.15 to 0.29. The threshold is set to catch that, not the family difference.
             if np.min(c) < 0.15:
                 lines.append(f"| **WARNING** | {sum(x < 0.15 for x in c)} volume(s) below 0.15 -- check the grid mapping |")
+        if sat:
+            lines.append(f"| Source voxels at the uint16 ceiling | mean {np.mean(sat):.2e}, max {np.max(sat):.2e} |")
         if by_density:
             lines += ["", "Per density:", "",
                       "| Density | n | corr |", "|---|---|---|"]
@@ -278,8 +280,6 @@ def main() -> None:
                 v = by_density.get(dn)
                 if v:
                     lines.append(f"| {dn} | {len(v)} | {np.mean(v):.3f} |")
-        if sat:
-            lines.append(f"| Source voxels at the uint16 ceiling | mean {np.mean(sat):.2e}, max {np.max(sat):.2e} |")
         lines.append("")
     lines.append("\n## Baselines against the reference x_ref (sart_full), inside the breast mask\n")
     for name, rows in results.items():
