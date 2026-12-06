@@ -251,8 +251,8 @@ code(r"""
 DESC = {
     "proj_full": ("line integral", "DBT projections at the trial's dose"),
     "proj_50": ("line integral", "projections at 50\\,\\% of that dose"), "proj_25": ("line integral", "at 25\\,\\%"),
-    "proj_10": ("line integral", "at 10\\,\\%"), "proj_valid": ("--", "valid rays; collimator edges excluded"),
-    "sart_full": ("mm$^{-1}$", "reference $x_\\mathrm{ref}$: OS-SART of \\texttt{proj\\_full}"),
+    "proj_10": ("line integral", "at 10\\,\\%"), "proj_valid": ("--", "valid rays, without the collimator edges"),
+    "sart_full": ("mm$^{-1}$", "reference $x_\\mathrm{ref}$, OS-SART of \\texttt{proj\\_full}"),
     "breast_mask": ("--", "projection hull and reference threshold"),
     "lesion_roi": ("--", "approximate labels: 1 calc. cluster, 2 mass, 3 control"),
     "victre_fbp": ("trial units", "the trial's reconstruction on the same grid, second reference; value$/65535\\times$scale"),
@@ -270,7 +270,7 @@ DESC = {
     "electronic_sigma": ("photons", "electronic noise s.d. $\\sigma_e$"),
     "dm_photons_per_pixel": ("photons", "same, mammogram"), "dm_electronic_sigma": ("photons", "same, mammogram"),
     "patient": ("--", "VICTRE phantom identifier"), "density": ("--", "dense, hetero, scattered or fatty"),
-    "signal_present": ("--", "true if the phantom carries lesion insertions"),
+    "signal_present": ("--", "true if the phantom contains inserted lesions"),
 }
 test_files = sorted((DATA/"test").glob("*.npz")) if (DATA/"test").exists() else []
 f0 = next((f for f in test_files if ".partial" not in f.name), None)
@@ -288,7 +288,7 @@ if need("tab1_schema", f0):
                 sh_s = "$(" + ", ".join(map(str, sh)) + ")$"
             dt = "str" if a.dtype.kind in "US" else str(a.dtype)
             unit, desc = DESC.get(k, ("--", ""))
-            avail = "where published" if k == "victre_fbp" else "all"
+            avail = "where provided" if k == "victre_fbp" else "all"
             body.append([tt(k), sh_s, dt, unit, desc, avail])
     write_table("tab1_schema", f"{f0.parent.name}/{f0.name}",
         f"\\textbf{{Each phantom is stored as one compressed \\texttt{{.npz}} file holding {len(body)} fields.}} The file key \\texttt{{patient}} is the VICTRE phantom identifier. $S$ is the number of 1\\,mm slices "
@@ -315,10 +315,10 @@ if need("tab2_composition", K):
         body.append(["", ] + row("\\textit{all}", Rs)); body.append("MIDRULE")
     body.append(["\\textbf{Total}"] + row("", K))
     write_table("tab2_composition", "analysis/registry.csv",
-        f"\\textbf{{The release holds {tex_int(len(K))} phantoms in fixed training, validation and test splits.}} Phantoms are counted as signal present / signal absent. Masses and "
-        "calcification clusters are the trial's insertions in signal-present phantoms; controls are the trial's "
-        "matched lesion-free positions in signal-absent phantoms. \\texttt{victre\\_fbp} counts the phantoms "
-        "for which TCIA publishes the trial's own reconstruction. All counts are read from the released files.",
+        f"\\textbf{{The dataset holds {tex_int(len(K))} phantoms in fixed training, validation and test splits.}} Phantoms are counted as signal present / signal absent. Masses and "
+        "calcification clusters are the lesions inserted in the signal-present phantoms, and controls are the "
+        "lesion-free control positions in the signal-absent phantoms. \\texttt{victre\\_fbp} counts the phantoms "
+        "for which TCIA provides the trial's own reconstruction. All counts are read from the dataset files.",
         "tab:composition", "llrrrrrrr",
         [r"Split & Density & Phantoms & Slices & Masses & Calc. clusters & Controls & \texttt{victre\_fbp} & Size (GB) \\"],
         body, resize=True)
@@ -347,9 +347,9 @@ if need("tab3_classical", EM, ES):
     if SETTINGS:
         NUM["SARTIterations"] = str(SETTINGS["sart_iterations"]); NUM["TVAlpha"] = f"{SETTINGS['tv_alpha']:g}"
     write_table("tab3_classical", "analysis/extra_metrics.csv, extra_sdnr.csv",
-        f"\\textbf{{PSNR against $x_\\mathrm{{ref}}$ falls with dose for every classical reconstructor.}} Monte Carlo projections, test split, $n={n}$ phantoms. "
+        f"\\textbf{{PSNR against $x_\\mathrm{{ref}}$ falls with dose for every classical reconstruction method.}} Monte Carlo projections, test split, $n={n}$ phantoms. "
         "PSNR (dB, mean $\\pm$ s.d. over phantoms) and SSIM (\\%) against $x_\\mathrm{ref}$ inside the breast "
-        "mask after a least-squares gain and offset, as in \\texttt{dataset\\_test.py}; mass SDNR at 25\\,\\% dose. "
+        "mask after a least-squares gain and offset, as in \\texttt{dataset\\_test.py}. The last column gives the mass SDNR at 25\\,\\% dose. "
         + tune + "Table 4 gives results at 25\\,\\% dose under synthetic projections and against \\texttt{victre\\_fbp}.",
         "tab:classical", "l" + "c" * 7,
         [r" & \multicolumn{3}{c}{PSNR (dB)} & \multicolumn{3}{c}{SSIM (\%)} & mass SDNR \\",
@@ -383,9 +383,9 @@ if need("tab4_source", EM):
     nvf = g[(g.source == "mc") & g.corr_vf.notna()].patient.nunique(); NUM["NtestVFBPEk"] = tex_int(nvf)
     write_table("tab4_source", "analysis/extra_metrics.csv, training_metrics.csv",
         "\\textbf{Classical and supervised baselines at 25\\,\\% dose under two projection sources.} Test split. Synthetic projections are "
-        "the noiseless $A x_\\mathrm{ref}$ (no gain, clipped at zero, on the breast footprint and valid rays) with noise drawn directly at the dose, mean $fN_0e^{-p}$ and variance $fN_0e^{-p}+\\sigma_e^2$; Monte Carlo projections are the trial's "
-        "(\\texttt{proj\\_25}). PSNR (dB) against $x_\\mathrm{ref}$ and the rank among the methods listed. "
-        f"The last column is the masked correlation with \\texttt{{victre\\_fbp}} on the $n={nvf}$ phantoms that carry it "
+        "the noiseless $A x_\\mathrm{ref}$ (no gain, clipped at zero, on the breast footprint and valid rays) with noise drawn directly at the dose, mean $fN_0e^{-p}$ and variance $fN_0e^{-p}+\\sigma_e^2$. Monte Carlo projections are those of the trial "
+        "(\\texttt{proj\\_25}). The table gives the PSNR (dB) against $x_\\mathrm{ref}$ and the rank among the methods listed. "
+        f"The last column is the masked correlation with \\texttt{{victre\\_fbp}} on the $n={nvf}$ phantoms that include it "
         "(no gain or offset needed for a correlation)."
         + (" $^{a}$U-Net trained at 25\\,\\% on Monte Carlo inputs (Supplementary Table S5)." if "U-Net" in rows else ""),
         "tab:source", "lccccc",
@@ -437,11 +437,18 @@ if need("fig2_geometry", VR, PAN):
     gs = fig.add_gridspec(2, 4, height_ratios=[1.0, 1.0], hspace=0.45, wspace=0.35)
     gsb = gs[1, :].subgridspec(1, 2, width_ratios=[0.78, 1.25], wspace=0.3)
     # (a) side view: source arc, detector, the volume at Delta
-    a = fig.add_subplot(gs[0, :2]); BREAK, SQ = 130.0, 0.11
-    zmap = lambda mm: np.where(np.asarray(mm, float) <= BREAK, mm, BREAK + (np.asarray(mm, float) - BREAK) * SQ)
-    th = np.deg2rad(np.linspace(-ANG, ANG, NV)); sx, sy = SIDc * np.sin(th), zmap((SDDc - SIDc) + SIDc * np.cos(th))
+    a = fig.add_subplot(gs[0, :2])
+    th = np.deg2rad(np.linspace(-ANG, ANG, NV))
+    sx, sz = SIDc * np.sin(th), (SDDc - SIDc) + SIDc * np.cos(th)          # source on an arc; height above the detector (mm)
+    # Broken vertical axis: true scale up to BREAK, the empty region is skipped, and the source arc is drawn at true scale.
+    # (Previously the upper region was compressed by 0.11 and the ends of the arc fell outside the x limits, so the arc looked flat.)
+    BREAK, GAP = 130.0, 16.0
+    ZLO = float(sz.min()) - 8.0
+    zmap = lambda mm: np.where(np.asarray(mm, float) <= BREAK, np.asarray(mm, float),
+                               BREAK + GAP + np.clip(np.asarray(mm, float) - ZLO, 0.0, None))
+    sy = zmap(sz)
     a.plot(sx, sy, color="#9AA5B1", lw=0.8); a.scatter(sx, sy, s=5, color=DCOL["dense"], zorder=3)
-    a.text(0, sy.max() + 7, f"{NV} source positions over $\\pm${ANG:.0f}$^\\circ$", ha="center", va="bottom", fontsize=6.5)
+    a.text(0, sy.max() + 6, f"{NV} source positions along an arc over $\\pm${ANG:.0f}$^\\circ$", ha="center", va="bottom", fontsize=6.5)
     DW = DETR * PIX
     a.plot([-DW/2, DW/2], [0, 0], color="k", lw=2.2, solid_capstyle="butt")
     a.text(0, -12, f"detector, {PIX:.2f} mm pixels", ha="center", va="top", fontsize=6.3)
@@ -451,12 +458,17 @@ if need("fig2_geometry", VR, PAN):
         a.add_patch(plt.Rectangle((x0, z0 + (SDDc - SIDc)), x1 - x0, z1 - z0, fc="none", ec=DCOL[dn], lw=0.8, zorder=3))
     a.text(DW/2 - 4, DELTA_PUB + SLC["fatty"] + 4, "volume per density,\nlower face at $\\Delta$", ha="right", va="bottom", fontsize=6)
     for i in (0, NV // 2, NV - 1): a.plot([sx[i], 0], [sy[i], 0], color=DCOL["dense"], lw=0.4, alpha=0.35)
-    for xp, m0, m1, lab in ((DW/2 + 62, 0.0, SDDc, f"SDD {SDDc:.0f} mm"), (DW/2 + 36, SDDc - SIDc, SDDc, f"SID {SIDc:.0f} mm")):
+    xr = float(sx.max())
+    for xp, m0, m1, lab in ((xr + 78, 0.0, SDDc, f"SDD {SDDc:.0f} mm"), (xr + 34, SDDc - SIDc, SDDc, f"SID {SIDc:.0f} mm")):
         y0, y1 = float(zmap(m0)), float(zmap(m1))
         a.annotate("", xy=(xp, y0), xytext=(xp, y1), arrowprops=dict(arrowstyle="<->", lw=0.6, color=MUTED, shrinkA=0, shrinkB=0))
-        a.text(xp - 3, (y0 + y1) / 2, lab, rotation=90, ha="right", va="center", fontsize=6, color=MUTED)
-    a.text(0, BREAK + 2, f"axis compressed above {BREAK:.0f} mm", ha="center", va="bottom", fontsize=6, style="italic", color=MUTED)
-    a.set_xlim(-DW/2 - 20, DW/2 + 70); a.set_ylim(-25, float(zmap(SDDc)) + 25); a.axis("off"); panel(a, "a")
+        a.text(xp + 4, (max(y0, 0.0) + BREAK) / 2, lab, rotation=90, ha="left", va="center", fontsize=6, color=MUTED)
+        ym = BREAK + GAP / 2                                               # break mark
+        a.add_patch(plt.Rectangle((xp - 5, ym - 3), 10, 6, fc="white", ec="none", zorder=4))
+        for dy in (-3, 3): a.plot([xp - 5, xp + 5], [ym + dy - 2, ym + dy + 2], color=MUTED, lw=0.6, zorder=5)
+    a.text(0, BREAK + GAP / 2, f"axis interrupted between {BREAK:.0f} and {ZLO:.0f} mm", ha="center", va="center",
+           fontsize=6, style="italic", color=MUTED)
+    a.set_xlim(float(sx.min()) - 12, xr + 100); a.set_ylim(-25, float(zmap(SDDc)) + 22); a.axis("off"); panel(a, "a")
     # (b) top view: detector, collimated field, breast shadow, volume projections
     b = fig.add_subplot(gs[0, 2:]); p = PAN[PICK(PAN)]
     ext = (-DW/2, DW/2, -DETC * PIX / 2, DETC * PIX / 2)
@@ -857,7 +869,7 @@ if need("tabS1_classical_density", EM):
         body.append("MIDRULE")
     body = body[:-1]
     write_table("tabS1_classical_density", "analysis/extra_metrics.csv",
-        "\\textbf{PSNR against $x_\\mathrm{ref}$ falls with dose for every classical reconstructor in every density class.} Table 3 by density class. PSNR (dB, mean $\\pm$ s.d. over phantoms) against $x_\\mathrm{ref}$, Monte Carlo projections, test split.",
+        "\\textbf{PSNR against $x_\\mathrm{ref}$ falls with dose for every classical reconstruction method in every density class.} The table repeats Table 3 for each density class. PSNR (dB, mean $\\pm$ s.d. over phantoms) is computed against $x_\\mathrm{ref}$ for Monte Carlo projections of the test split.",
         "tab:S1", "llccc", ["Density & Method & " + " & ".join(f"{k}\\,\\%" for k in DOSES) + r" \\"], body)
 
 # ------------------------------------------------------------ S2: geometry constants
@@ -865,9 +877,10 @@ rows = [("Views", f"{NV}, uniform over $\\pm{ANG:g}^\\circ$"), ("Source to centr
         ("Detector", f"{DETR} $\\times$ {DETC} binned pixels of {PIX:.2f} mm"), ("Volume grid", f"$S \\times {VOLR} \\times {VOLC}$, {PIX:.2f} $\\times$ {PIX:.2f} $\\times$ 1 mm"),
         ("OS-SART for $x_\\mathrm{ref}$", f"{CFGJ.get('sart_iterations', 10)} iterations $\\times$ {CFGJ.get('sart_subsets', 5)} subsets, non-negative, "
                                          f"{CFGJ.get('sart_depth_margin_slices', 8)} margin slices above and below")]
-rows += [(f"{DNAME[dn]}: slices, $\\Delta$", f"{SLC[dn]}, {DELTA[dn]:.3f} mm") for dn in DENS]
-rows += [("$\\Delta$ from the trial's code", f"20.0 mm breast height less 0.5 mm (half the cover): {DELTA_PUB:.3f} mm")]
-write_table("tabS2_geometry", "dataset_generate.py, config.json", "\\textbf{All density classes share one acquisition geometry and the same distance $\\Delta$ from the detector to the bottom of the reconstructed volume.} Acquisition geometry and reconstruction constants of the release.",
+rows += [(f"{DNAME[dn]}, slices and $\\Delta$", f"{SLC[dn]}, {DELTA[dn]:.3f} mm") for dn in DENS]
+rows += [("$\\Delta$ from the trial's code", f"20.0 mm breast height minus 0.5 mm (half the thickness of the protective cover), giving {DELTA_PUB:.3f} mm")]
+write_table("tabS2_geometry", "dataset_generate.py, config.json",
+        "\\textbf{All density classes share one acquisition geometry and the same distance $\\Delta$ from the detector to the bottom of the reconstructed volume.} The table lists the acquisition geometry and the reconstruction constants of the dataset.",
             "tab:S2", "@{}lp{0.6\\textwidth}@{}", [r"Quantity & Value \\"], [[a, b] for a, b in rows])
 
 # ------------------------------------------------------------ S3: training table
@@ -883,10 +896,7 @@ if need("tabS3_training", TM, TS):
         if td:
             for k in DOSES: NUM[f"PSNRUNet{DOSEW[td]}On{DOSEW[k]}"] = f"{g[g.dose == k].psnr.mean():.2f}"
     write_table("tabS3_training", "analysis/training_metrics.csv, training_sdnr.csv",
-        "\\textbf{A supervised U-Net trained on the training split, scored on the test split.} A 2D U-Net maps the low-dose OS-SART reconstruction to $x_\\mathrm{ref}$ "
-        "(masked squared error, residual learning), trained on the training split. "
-        "PSNR (dB) / SSIM (\\%) against $x_\\mathrm{ref}$ at each test dose, Monte Carlo projections; mass SDNR at 25\\,\\%. "
-        "The input row scores the network's input on the same phantoms.",
+        "\\textbf{A supervised U-Net trained on the training split improves on its input at every test dose.} A 2D U-Net maps the low-dose OS-SART reconstruction to $x_\\mathrm{ref}$. It was trained on the training split with a masked squared error and residual learning. The table gives PSNR (dB) / SSIM (\\%) against $x_\\mathrm{ref}$ at each test dose for Monte Carlo projections, and the mass SDNR at 25\\,\\% dose. The input row scores the input of the network on the same phantoms.",
         "tab:S3", "lcccc", ["Model & " + " & ".join(f"{k}\\,\\%" for k in DOSES) + r" & mass SDNR \\"], body)
 
 # ------------------------------------------------------------ S4: detection AUC (01, all volumes)
@@ -903,11 +913,7 @@ if need("tabS4_task", SD):
         NUM[f"AUC{mm}{DOSEW[d]}"] = f"{a:.3f}"; NUM[f"SDNRCtrl{mm}{DOSEW[d]}"] = f"{g[g.kind == -1].sdnr.mean():+.3f}"
         if mm == "VFBP": body.append("MIDRULE")
     write_table("tabS4_task", "analysis/sdnr.csv",
-        "\\textbf{At the stored positions, mass SDNR exceeds that of matched controls in every volume; controls give SDNR near zero.} Test split. SDNR: mean of a $3\\times9\\times9$-voxel core minus the mean of a $25\\times25$ window in the centre slice (core included), "
-        "over the s.d. of that window, at each stored position. AUC: masses against controls, "
-        "95\\,\\% interval from a bootstrap over phantoms. The \\texttt{victre\\_fbp} row uses the phantoms that carry it. "
-        f"Calcification clusters are not visible on the {PIX:.2f}\\,mm grid (Fig. 7b, Supplementary Fig. S2); their positions are stored "
-        "but no detectability is reported for them.",
+        "\\textbf{At the stored positions, the mass SDNR exceeds the SDNR of the control locations in every volume, and the controls give an SDNR near zero.} The values are computed on the test split. SDNR is the mean of a $3\\times9\\times9$-voxel core minus the mean of a $25\\times25$ window in the centre slice (core included), divided by the s.d. of that window, at each stored position. The AUC compares masses with controls, with a 95\\,\\% interval from a bootstrap over phantoms. The \\texttt{victre\\_fbp} row uses the phantoms that include this reconstruction. Calcification clusters are not visible on the " + f"{PIX:.2f}" + "\\,mm grid (Fig. 7b, Supplementary Fig. S2). Their positions are stored, but no detectability is reported for them.",
         "tab:S4", "lcccc", [r"Volume & mass SDNR & control SDNR & AUC [95\,\% CI] & $n$ mass/control \\"], body)
 
 # ------------------------------------------------------------ S5: noise, all files
@@ -922,10 +928,7 @@ if need("tabS5_noise", rows_n):
     order = [f"proj_{d}" for d in DOSES] + [f"dm_{d}" for d in DOSES]
     rows_n = sorted(rows_n, key=lambda r: order.index(r[0]) if r[0] in order else 99)
     write_table("tabS5_noise", src,
-        "\\textbf{The added noise variance is close to the model prediction in every low-dose array.} Measured extra variance in each low-dose array over the variance the "
-        "noise model predicts from the stored photon count and electronic noise (target 1), as the ratio of the median measured to the median predicted variance over the pixels of each file. "
-        "The check verifies the noise simulation for the stored $N_0$ and $\\sigma_e$; it does not test $N_0$ itself. "
-        "Re-simulating the noise for the same arrays reproduces the shortfall below 1 (Technical Validation).",
+        "\\textbf{The added noise variance is close to the model prediction in every low-dose array.} For each low-dose array, the table gives the measured extra variance divided by the variance that the noise model predicts from the stored photon count and electronic noise, so the target value is 1. The ratio uses the median measured and the median predicted variance over the pixels of each file. The check verifies the noise simulation for the stored $N_0$ and $\\sigma_e$, but it does not test the estimate of $N_0$ itself. Simulating the noise again gives the same ratios, so the shortfall below 1 comes from the statistic, which compares medians over pixels with very different photon counts, and not from the stored data (Technical Validation).",
         "tab:S5", "lccc", [r"Array & mean & min & max \\"], [[tt(k), f"{a:.3f}", f"{lo:.3f}", f"{hi:.3f}"] for k, a, lo, hi in rows_n])
     NUM["NoiseMin"] = f"{min(r[2] for r in rows_n):.2f}"; NUM["NoiseMax"] = f"{max(r[3] for r in rows_n):.2f}"
     NUM["NoiseMeanMin"] = f"{min(r[1] for r in rows_n):.3f}"; NUM["NoiseMeanMax"] = f"{max(r[1] for r in rows_n):.3f}"

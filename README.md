@@ -16,8 +16,8 @@ built from the VICTRE in silico imaging trial.
 file per phantom. Each file holds the 25 Monte Carlo projections over ±25° and the mammogram at full dose; low-dose
 projections and mammograms at 50, 25 and 10 % dose, made by adding calibrated quantum and electronic noise in the pre-log intensity domain; an OS-SART
 reconstruction of the full-dose projections (`sart_full`, the primary reference); VICTRE's own reconstruction
-(`victre_fbp`, second reference, for the 2,760 phantoms whose reconstruction TCIA publishes); the breast mask, the
-acquisition geometry, lesion locations and matched signal-absent controls. The Data Descriptor lists all 29 fields.
+(`victre_fbp`, second reference, for the 2,760 phantoms whose reconstruction TCIA provides); the breast mask, the
+acquisition geometry, lesion locations and the control locations of the signal-absent phantoms. The Data Descriptor lists all 29 fields.
 Both references are full-dose reconstructions of the same projections, not the phantom itself; the Usage Notes
 of the Data Descriptor give the recommended evaluation protocol.
 
@@ -27,7 +27,7 @@ of the Data Descriptor give the recommended evaluation protocol.
 |---|---|
 | `dataset_generate.py` | Downloads the VICTRE source data and writes one file per phantom (resumable). |
 | `dataset_test.py` | Validates every file (keys, shapes, noise simulation) and computes baseline metrics against `sart_full` on the chosen splits; writes `validation.md` and `preview.png`. |
-| `dbt_2026v1_manifest.csv` | Fixed splits of the 384-phantom development set; these phantoms keep their split. |
+| `dbt_2026v1_manifest.csv` | Fixed splits of the 384 phantoms of the preliminary version; these phantoms keep their split. |
 | `notebooks/` | Google Colab notebooks that generated the release and produced every figure, table and number of the Data Descriptor (below). |
 | `notebooks/generators/` | The scripts that write the notebooks (`python3 build_01_analysis.py 01_analysis_colab.ipynb`); edit these, not the notebooks. |
 

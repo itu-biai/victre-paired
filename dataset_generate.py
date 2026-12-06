@@ -17,9 +17,9 @@ For every eligible phantom, one file holds the 25 Monte Carlo DBT projections an
 of VICTRE's Siemens Mammomat Inspiration model at full dose; low-dose versions at 50, 25 and 10 %
 dose, made by adding calibrated quantum and electronic noise in the pre-log intensity domain; an
 OS-SART reconstruction of the full-dose projections (`sart_full`, the primary reference x_ref);
-VICTRE's own reconstruction as a second reference (`victre_fbp`, where TCIA publishes it); and
-lesion locations from DIDSR/VICTRE with matched signal-absent controls. Phantoms of the
-development set (dbt_2026v1_manifest.csv) keep their fixed split.
+VICTRE's own reconstruction as a second reference (`victre_fbp`, where TCIA provides it); and
+lesion locations from DIDSR/VICTRE with the control locations of the signal-absent phantoms. The
+phantoms of the preliminary version (dbt_2026v1_manifest.csv) keep their fixed split.
 
 The run is resumable: finished patients are skipped, failures are logged and retried
 on the next run, and progress.json is rewritten after every patient.
