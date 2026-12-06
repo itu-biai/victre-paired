@@ -8,7 +8,7 @@ def md(s): cells.append(("markdown", s.strip("\n")))
 def code(s): cells.append(("code", s.strip("\n")))
 
 md(r"""
-# VICTRE-Paired v11 — figures, tables, `numbers.tex` (Colab, CPU)
+# VICTRE-Paired — figures, tables, `numbers.tex` (Colab, CPU)
 
 The figure and table plan of the Data Descriptor: **7 main figures, 4 main tables**,
 training and details in the supplementary material. No GPU needed. **A → B** in every session; the cells after that are
@@ -126,7 +126,7 @@ for df in (TM, TS):
 PAN01, PAN = npz_dir(RES/"panel"), npz_dir(RES/"extra"/"panel")
 EX = np.load(RES/"training"/"example.npz") if (RES/"training"/"example.npz").exists() else None
 SETTINGS = json.loads((RES/"extra"/"settings.json").read_text()) if (RES/"extra"/"settings.json").exists() else None
-# 06 (on v11): tissue z offset, DELTA scan, mask edge. 05: scale, noise regeneration.
+# 06: tissue z offset, DELTA scan, mask edge. 05: scale, noise regeneration.
 def sub_csv(d, name, **kw):
     p = RES/d/name
     return pd.read_csv(p, **kw) if p.exists() else None
@@ -400,7 +400,7 @@ code(r"""
 # =================================================================== FIG 1 -- images for the TikZ figure
 # The same file names, squares and windows as the make_thumbs.py of the Fig 1 template (fig1_pipeline):
 # the crops (trim) in fig1_pipeline.tex are written for the full square images.
-# Low-dose keys in v10/v11: 50/25/10. Source: the panel record of 03 (one phantom, scattered).
+# Low-dose keys: 50/25/10. Source: the panel record of 03 (one phantom, scattered).
 PK = PICK(PAN)
 if need("fig1_thumbs", PK):
     p = PAN[PK]
@@ -921,7 +921,7 @@ rows_n, src = [], None
 if VAL:
     for mt in re.finditer(r"^\|\s*((?:proj|dm)_\d+)\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|", VAL, re.M):
         rows_n.append((mt.group(1), float(mt.group(2)), float(mt.group(3)), float(mt.group(4))))
-    src = "VICTRE-PAIRED-v11/validation.md (all files)"
+    src = "validation.md (all files)"
 if not rows_n and NZ is not None:
     rows_n = [(k, g.ratio.mean(), g.ratio.min(), g.ratio.max()) for k, g in NZ.groupby("key")]; src = "noise.csv (test)"
 if need("tabS5_noise", rows_n):

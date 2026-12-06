@@ -1,6 +1,6 @@
 # VICTRE-Paired
 
-Code for **VICTRE-Paired v11**, a paired dataset for limited-angle digital breast tomosynthesis (DBT) reconstruction
+Code for **VICTRE-Paired**, a paired dataset for limited-angle digital breast tomosynthesis (DBT) reconstruction
 built from the VICTRE in silico imaging trial.
 
 > Y. T. Basak, M. O. Unal, M. Ertas, I. Yildirim. *A multi-dose Monte Carlo digital breast tomosynthesis dataset
@@ -52,15 +52,14 @@ Both scripts need a CUDA GPU and the ASTRA toolbox. The dependencies are declare
 [uv](https://docs.astral.sh/uv/) can run them directly:
 
 ```bash
-uv run dataset_generate.py --cache ./victre_cache --output ./victre_paired_v11
-uv run dataset_test.py --data ./victre_paired_v11
+uv run dataset_generate.py --cache ./victre_cache --output ./victre_paired
+uv run dataset_test.py --data ./victre_paired
 ```
 
 `--limit 8` runs a smoke test on the first eight phantoms. Noise is drawn from generators seeded by the phantom
 identifier, so a rerun from the same source data gives the same low-dose arrays. The configuration of every run is
 written to `config.json` in the output folder.
 
-The v9 code that preceded this release is kept under the git tag `v9`.
 
 ## Citation
 

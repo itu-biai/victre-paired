@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.13"
 # dependencies = [
-#     "numpy",
-#     "scipy",
-#     "scikit-image",
-#     "matplotlib",
-#     "pydicom",
-#     "torch",
+#     "numpy==2.4.6",
+#     "scipy==1.16.3",
+#     "scikit-image==0.25.2",
+#     "matplotlib==3.10.0",
+#     "pydicom==3.0.2",
+#     "torch==2.14.1",
 #     "tqdm",
-#     "astra-toolbox",
+#     "astra-toolbox==2.5.0",
 # ]
 # ///
 """
@@ -25,8 +25,8 @@ Validate a VICTRE-Paired release and compute baseline metrics.
 4. Writes validation.md (all tables) and preview.png (one signal-present patient per density).
 
 Usage (needs a CUDA GPU for ASTRA):
-    uv run dataset_test.py --data ./victre_paired_v11
-    uv run dataset_test.py --data ./victre_paired_v11 --metric-splits val test
+    uv run dataset_test.py --data ./victre_paired
+    uv run dataset_test.py --data ./victre_paired --metric-splits val test
 """
 
 from __future__ import annotations
@@ -200,7 +200,7 @@ def preview(files: list[Path], out: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", type=Path, default=Path("victre_paired_v11"))
+    parser.add_argument("--data", type=Path, default=Path("victre_paired"))
     parser.add_argument("--metric-splits", nargs="+", default=["test"])
     args = parser.parse_args()
 
@@ -247,7 +247,7 @@ def main() -> None:
                 for key in ((split, "all"), (split, density), ("all", "all")):
                     results[name][key].append(m)
 
-    lines = ["# VICTRE-Paired v11 Validation\n", f"Files checked: {len(files)}. Problems: {len(problems)}.\n"]
+    lines = ["# VICTRE-Paired Validation\n", f"Files checked: {len(files)}. Problems: {len(problems)}.\n"]
     lines += [f"- {p}" for p in problems]
     lines += ["\n## Noise simulation check\n",
               "Measured extra noise variance over the noise model prediction (target 1.00).\n",

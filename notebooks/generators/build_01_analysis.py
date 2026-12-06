@@ -8,7 +8,7 @@ def md(s): cells.append(("markdown", s.strip("\n")))
 def code(s): cells.append(("code", s.strip("\n")))
 
 md(r"""
-# VICTRE-Paired v11 — analysis for the Data Descriptor (Colab, GPU)
+# VICTRE-Paired — analysis for the Data Descriptor (Colab, GPU)
 
 **When:** after generation (E) and validation (F → F2 → G) have finished.
 This notebook produces **all the numbers** of the Data Descriptor; its figures and tables are drawn from them by
@@ -83,11 +83,11 @@ files = {s: sorted(p for p in (DATA/s).glob("*.npz") if ".partial" not in p.name
 print({s: len(v) for s, v in files.items()}, "total", sum(map(len, files.values())))
 
 # ------------------------------------------------------------------ helpers
-R_CORE, R_BG = 4, 12        # SDNR half-widths of the core and the background (voxels), v9 protocol
+R_CORE, R_BG = 4, 12        # SDNR half-widths of the core and the background (voxels)
 
 def sdnr_at(vol, z, h, w):
     # (core mean - background mean) / background s.d. The background is a 25x25 square in the same slice
-    # and CONTAINS the core; the same definition as v9 evaluate.py, comparisons at the same locations.
+    # and CONTAINS the core; comparisons at the same locations.
     z, h, w = int(round(z)), int(round(h)), int(round(w))
     if not (0 <= z < vol.shape[0] and 0 <= h < vol.shape[1] and 0 <= w < vol.shape[2]):
         return None
@@ -350,7 +350,7 @@ For each test phantom, the same reconstructions as `dataset_test.py`
 
 - **agreement:** PSNR, SSIM, MSE (`dataset_test.metrics`, same scale matching and window) and masked correlation,
   against `sart_full` and — where present — `victre_fbp` (the latter **reported only**)
-- **detection:** SDNR at every lesion and control location (v9 protocol), in every volume
+- **detection:** SDNR at every lesion and control location, in every volume
 - **z alignment:** peak offset relative to the `.loc` Z for every mass and calcification (D2 of the generation notebook)
 - **noise:** `dataset_test.noise_ratios` (measured / predicted extra variance)
 - **datafit:** `‖sAx − p‖/‖p‖`; for `sart_full`, `victre_fbp` and full-dose FBP
@@ -409,7 +409,7 @@ for i, f in enumerate(todo):
                                    ssim=float(mm["ssim"]), mse=float(mm["mse"]), corr=corr_masked(gt, vf, m)))
 
     # --- detection: every location, every volume. A location counts only if it is defined in the GT and in ALL
-    # reconstructions: the methods are compared at the same locations (v9 protocol). victre_fbp
+    # reconstructions: the methods are compared at the same locations. victre_fbp
     # exists only in the phantoms that carry it, so it is not part of this condition.
     allv = {("GT", "100"): gt, **vols}
     for s_, r_, c_, num, kind in les:

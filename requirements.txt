@@ -1,10 +1,11 @@
-# VICTRE-Paired v11. Python >= 3.10; a CUDA GPU is required for ASTRA.
-# The same list is declared in the header of each script for `uv run`.
-numpy
-scipy
-pydicom
-torch
+# VICTRE-Paired. Python 3.13; a CUDA GPU is required for ASTRA.
+# The two scripts declare the packages they need in their headers for `uv run`.
+numpy==2.4.6
+scipy==1.16.3
+pydicom==3.0.2
+torch==2.14.1
 tqdm
-astra-toolbox
-scikit-image   # dataset_test.py
-matplotlib     # dataset_test.py
+astra-toolbox==2.5.0
+scikit-image==0.25.2   # dataset_test.py
+matplotlib==3.10.0     # dataset_test.py
+pandas==2.2.3          # notebooks

@@ -8,7 +8,7 @@ def md(s): cells.append(("markdown", s.strip("\n")))
 def code(s): cells.append(("code", s.strip("\n")))
 
 md(r"""
-# VICTRE-Paired v11 — training experiment (Colab, GPU, supplementary material)
+# VICTRE-Paired — training experiment (Colab, GPU, supplementary material)
 
 **The aim is not to compare models:** it is to show that paired training runs end to end on these data and
 that the training split is usable. Supplementary training figure and table of the Data Descriptor.

@@ -8,7 +8,7 @@ def md(s): cells.append(("markdown", s.strip("\n")))
 def code(s): cells.append(("code", s.strip("\n")))
 
 md(r"""
-# VICTRE-Paired v11 — diagnostics (Colab, GPU, ~1 h)
+# VICTRE-Paired — diagnostics (Colab, GPU, ~1 h)
 
 Four questions that came up when reviewing the first output of 02. None changes the dataset; all decide
 **what the paper states**. Outputs in `analysis/diagnostics/`, read by 02.

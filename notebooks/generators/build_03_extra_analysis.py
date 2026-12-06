@@ -8,7 +8,7 @@ def md(s): cells.append(("markdown", s.strip("\n")))
 def code(s): cells.append(("code", s.strip("\n")))
 
 md(r"""
-# VICTRE-Paired v11 — extra analysis (Colab, GPU)
+# VICTRE-Paired — extra analysis (Colab, GPU)
 
 Measurements for the figure plan of the Data Descriptor that **01 does not make**. Independent of 01,
 it can run at the same time; 02 merges the outputs of both.

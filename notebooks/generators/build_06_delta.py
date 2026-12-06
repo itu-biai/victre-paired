@@ -8,12 +8,12 @@ def md(s): cells.append(("markdown", s.strip("\n")))
 def code(s): cells.append(("code", s.strip("\n")))
 
 md(r"""
-# VICTRE-Paired v11 — DELTA check (Colab, GPU, ~45 min)
+# VICTRE-Paired — DELTA check (Colab, GPU, ~45 min)
 
 **Question.** The stacked z profile of 05 found `sart_full` shifted by −0.57 ± 0.15 slices in hetero and −0.48 ± 0.09
 in scattered; VICTRE's own volume (`victre_fbp`) gives +0.30 / +0.16 on the same lesions.
 In fatty, after the correction of DELTA 20.807 → 19.5, the offset is +0.26. The DELTA of the other three classes
-comes from v9 (19.765 / 20.242 / 20.091). Moved to 19.5, their offsets would appear to coincide with
+comes from an earlier processing (19.765 / 20.242 / 20.091). Moved to 19.5, their offsets would appear to coincide with
 VICTRE's. This notebook tests this with two **lesion-independent** measurements.
 
 | | cell | what it measures | time |

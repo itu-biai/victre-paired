@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.13"
 # dependencies = [
-#     "numpy",
-#     "scipy",
-#     "pydicom",
-#     "torch",
+#     "numpy==2.4.6",
+#     "scipy==1.16.3",
+#     "pydicom==3.0.2",
+#     "torch==2.14.1",
 #     "tqdm",
-#     "astra-toolbox",
+#     "astra-toolbox==2.5.0",
 # ]
 # ///
 """
-Generate VICTRE-Paired v11 from the VICTRE in silico trial on TCIA.
+Generate VICTRE-Paired from the VICTRE in silico trial on TCIA.
 
 For every eligible phantom, one file holds the 25 Monte Carlo DBT projections and the mammogram
 of VICTRE's Siemens Mammomat Inspiration model at full dose; low-dose versions at 50, 25 and 10 %
@@ -25,7 +25,7 @@ The run is resumable: finished patients are skipped, failures are logged and ret
 on the next run, and progress.json is rewritten after every patient.
 
 Usage (needs a CUDA GPU for ASTRA):
-    uv run dataset_generate.py --cache ./victre_cache --output ./victre_paired_v11
+    uv run dataset_generate.py --cache ./victre_cache --output ./victre_paired
     uv run dataset_generate.py --limit 8            # smoke test on the first 8 phantoms
 """
 
@@ -568,7 +568,7 @@ def write_manifest(output: Path, items: list[dict]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache", type=Path, default=Path("victre_cache"))
-    parser.add_argument("--output", type=Path, default=Path("victre_paired_v11"))
+    parser.add_argument("--output", type=Path, default=Path("victre_paired"))
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--keep-cache", action="store_true", help="keep downloaded DICOM after a patient is written")
     # Colab plumbing. None of these touch what is written, only where the run looks
