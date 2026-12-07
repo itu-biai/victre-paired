@@ -1,0 +1,39 @@
+{
+  "upload_type": "software",
+  "title": "VICTRE-Paired: code for generating and validating a multi-dose Monte Carlo digital breast tomosynthesis dataset with paired reference volumes",
+  "description": "Code that generates the VICTRE-Paired dataset from the VICTRE in silico imaging trial, validates every file, and produces the figures, tables and numbers of the Data Descriptor. The dataset is available at https://huggingface.co/datasets/yusuf-talha/victre-paired (DOI 10.57967/hf/12225).",
+  "creators": [
+    {
+      "name": "Başak, Yusuf Talha",
+      "affiliation": "Istanbul Technical University"
+    },
+    {
+      "name": "Ünal, Mehmet Ozan",
+      "affiliation": "Istanbul Technical University"
+    },
+    {
+      "name": "Ertaş, Metin",
+      "affiliation": "Istanbul Technical University"
+    },
+    {
+      "name": "Yıldırım, İsa",
+      "affiliation": "Istanbul Technical University"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "digital breast tomosynthesis",
+    "limited-angle reconstruction",
+    "low-dose imaging",
+    "VICTRE",
+    "dataset"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.57967/hf/12225",
+      "relation": "isSupplementTo",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    }
+  ]
+}

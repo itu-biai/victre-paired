@@ -3,7 +3,7 @@
 Code for **VICTRE-Paired**, a paired dataset for limited-angle digital breast tomosynthesis (DBT) reconstruction
 built from the VICTRE in silico imaging trial.
 
-> Y. T. Basak, M. O. Unal, M. Ertas, I. Yildirim. *A multi-dose Monte Carlo digital breast tomosynthesis dataset
+> Y. T. Başak, M. O. Ünal, M. Ertaş, İ. Yıldırım. *A multi-dose Monte Carlo digital breast tomosynthesis dataset
 > with paired reference volumes.* Data Descriptor, submitted to Scientific Data (2026).
 
 - **Data:** [huggingface.co/datasets/yusuf-talha/victre-paired](https://huggingface.co/datasets/yusuf-talha/victre-paired) (CC BY 4.0), DOI [10.57967/hf/12225](https://doi.org/10.57967/hf/12225).
@@ -64,7 +64,8 @@ written to `config.json` in the output folder.
 ## Citation
 
 If you use the dataset or the code, please cite the Data Descriptor above (the full reference will be added on
-publication) and the VICTRE sources it is derived from. `CITATION.cff` gives the citation of the code.
+publication), the dataset itself (DOI [10.57967/hf/12225](https://doi.org/10.57967/hf/12225)) and the VICTRE sources it
+is derived from. GitHub's "Cite this repository" button gives the Data Descriptor.
 
 ## Licence
 

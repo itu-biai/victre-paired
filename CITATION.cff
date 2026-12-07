@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this code or the VICTRE-Paired dataset, please cite the Data Descriptor and the VICTRE sources it is derived from."
+message: "If you use this code or the VICTRE-Paired dataset, please cite the Data Descriptor given under preferred-citation, the dataset itself and the VICTRE sources it is derived from."
 title: "VICTRE-Paired: code for generating and validating a multi-dose Monte Carlo digital breast tomosynthesis dataset with paired reference volumes"
 type: software
 license: MIT
@@ -13,19 +13,34 @@ keywords:
   - VICTRE
   - dataset
 authors:
-  - family-names: Basak
+  - family-names: Başak
     given-names: Yusuf Talha
     affiliation: "Istanbul Technical University"
     email: basaky21@itu.edu.tr
-  - family-names: Unal
+  - family-names: Ünal
     given-names: Mehmet Ozan
     affiliation: "Istanbul Technical University"
-  - family-names: Ertas
+  - family-names: Ertaş
     given-names: Metin
     affiliation: "Istanbul Technical University"
-  - family-names: Yildirim
-    given-names: Isa
+  - family-names: Yıldırım
+    given-names: İsa
     affiliation: "Istanbul Technical University"
+preferred-citation:
+  type: article
+  title: "A multi-dose Monte Carlo digital breast tomosynthesis dataset with paired reference volumes"
+  journal: "Scientific Data"
+  status: submitted
+  year: 2026
+  authors:
+    - family-names: Başak
+      given-names: Yusuf Talha
+    - family-names: Ünal
+      given-names: Mehmet Ozan
+    - family-names: Ertaş
+      given-names: Metin
+    - family-names: Yıldırım
+      given-names: İsa
 references:
   - type: data
     title: "VICTRE-Paired"
@@ -35,11 +50,11 @@ references:
       name: "Hugging Face"
     year: 2026
     authors:
-      - family-names: Basak
+      - family-names: Başak
         given-names: Yusuf Talha
-      - family-names: Unal
+      - family-names: Ünal
         given-names: Mehmet Ozan
-      - family-names: Ertas
+      - family-names: Ertaş
         given-names: Metin
-      - family-names: Yildirim
-        given-names: Isa
+      - family-names: Yıldırım
+        given-names: İsa
