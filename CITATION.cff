@@ -26,3 +26,20 @@ authors:
   - family-names: Yildirim
     given-names: Isa
     affiliation: "Istanbul Technical University"
+references:
+  - type: dataset
+    title: "VICTRE-Paired"
+    doi: 10.57967/hf/12225
+    url: "https://huggingface.co/datasets/yusuf-talha/victre-paired"
+    publisher:
+      name: "Hugging Face"
+    year: 2026
+    authors:
+      - family-names: Basak
+        given-names: Yusuf Talha
+      - family-names: Unal
+        given-names: Mehmet Ozan
+      - family-names: Ertas
+        given-names: Metin
+      - family-names: Yildirim
+        given-names: Isa
