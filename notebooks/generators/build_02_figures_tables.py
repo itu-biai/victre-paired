@@ -254,18 +254,18 @@ DESC = {
     "proj_10": ("line integral", "at 10\\,\\%"), "proj_valid": ("--", "valid rays, without the collimator edges"),
     "sart_full": ("mm$^{-1}$", "reference $x_\\mathrm{ref}$, OS-SART of \\texttt{proj\\_full}"),
     "breast_mask": ("--", "projection hull and reference threshold"),
-    "lesion_roi": ("--", "approximate labels: 1 calc. cluster, 2 mass, 3 control"),
+    "lesion_roi": ("--", "approximate labels: 0 background, 1 calc. cluster, 2 mass, 3 control"),
     "victre_fbp": ("trial units", "the trial's reconstruction on the same grid, second reference; value$/65535\\times$scale"),
     "victre_fbp_present": ("--", "read before \\texttt{victre\\_fbp}"),
-    "victre_fbp_scale": ("--", "maximum of the source volume (trial units), $\\texttt{victre\\_fbp}/65535\\times$scale"),
-    "victre_fbp_saturated": ("--", "fraction of source voxels at the uint16 ceiling"),
+    "victre_fbp_scale": ("--", "maximum of the source volume (trial units), $\\texttt{victre\\_fbp}/65535\\times$scale, 0 when absent"),
+    "victre_fbp_saturated": ("--", "fraction of source voxels at the uint16 ceiling, 0 when absent"),
     "dm_full": ("line integral", "mammogram at the trial's dose"), "dm_50": ("line integral", "mammogram at 50\\,\\%"),
     "dm_25": ("line integral", "at 25\\,\\%"), "dm_10": ("line integral", "at 10\\,\\%"),
     "dm_valid": ("--", "valid pixels of the mammogram"),
-    "lesions": ("voxel; code", "slice, row, column, lesion number, type (1 mass, 0 calc. cluster, $-1$ control)"),
+    "lesions": ("voxel; code", "slice, row, column, lesion number, type (1 mass, 0 calc. cluster, $-1$ control), $n$ can be 0"),
     "geometry_vectors": ("mm", "ASTRA \\texttt{cone\\_vec}, one row per view"),
     "volume_box_mm": ("mm", "volume extent $x_0,x_1,y_0,y_1,z_0,z_1$"), "voxel_mm": ("mm", "voxel size (slice, row, column)"),
-    "dose_fractions": ("--", "the three dose fractions"),
+    "dose_fractions": ("--", "the three dose fractions (0.5, 0.25, 0.1)"),
     "photons_per_pixel": ("photons", "full-dose photons per binned pixel $N_0$, from the image noise"),
     "electronic_sigma": ("photons", "electronic noise s.d. $\\sigma_e$"),
     "dm_photons_per_pixel": ("photons", "same, mammogram"), "dm_electronic_sigma": ("photons", "same, mammogram"),
@@ -459,7 +459,7 @@ if need("fig2_geometry", VR, PAN):
     a.text(DW/2 - 4, DELTA_PUB + SLC["fatty"] + 4, "volume per density,\nlower face at $\\Delta$", ha="right", va="bottom", fontsize=6)
     for i in (0, NV // 2, NV - 1): a.plot([sx[i], 0], [sy[i], 0], color=DCOL["dense"], lw=0.4, alpha=0.35)
     xr = float(sx.max())
-    for xp, m0, m1, lab in ((xr + 78, 0.0, SDDc, f"SDD {SDDc:.0f} mm"), (xr + 34, SDDc - SIDc, SDDc, f"SID {SIDc:.0f} mm")):
+    for xp, m0, m1, lab in ((xr + 78, 0.0, SDDc, f"source to detector {SDDc:.0f} mm"), (xr + 34, SDDc - SIDc, SDDc, f"source to rotation centre {SIDc:.0f} mm")):
         y0, y1 = float(zmap(m0)), float(zmap(m1))
         a.annotate("", xy=(xp, y0), xytext=(xp, y1), arrowprops=dict(arrowstyle="<->", lw=0.6, color=MUTED, shrinkA=0, shrinkB=0))
         a.text(xp + 4, (max(y0, 0.0) + BREAK) / 2, lab, rotation=90, ha="left", va="center", fontsize=6, color=MUTED)
@@ -499,6 +499,10 @@ if need("fig2_geometry", VR, PAN):
             if i == 0: ax.set_title(t, fontsize=6.5)
             if j == 0: ax.set_ylabel(lab, fontsize=6.3); ax.yaxis.set_visible(True); ax.set_yticks([])
             if i == 0 and j == 0: tag(ax, "c", x=-0.35, y=1.32)
+            if j == 2:
+                cax = ax.inset_axes([1.04, 0.05, 0.06, 0.9]); cb = fig.colorbar(ax.images[0], cax=cax)
+                cb.ax.tick_params(labelsize=5, length=1.5, width=0.4, pad=1); cb.outline.set_linewidth(0.4)
+                cb.set_ticks([-rl, 0, rl]); cb.set_ticklabels([f"{-rl:.2f}", "0", f"{rl:.2f}"])
     # (d) normalised residual per view, median and quartiles per density
     d_ = fig.add_subplot(gsb[1]); ang = np.linspace(-ANG, ANG, NV)
     for dn in DENS:
