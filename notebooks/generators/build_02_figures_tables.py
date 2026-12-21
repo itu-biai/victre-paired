@@ -350,7 +350,7 @@ if need("tab3_classical", EM, ES):
         f"\\textbf{{PSNR against $x_\\mathrm{{ref}}$ falls with dose for every classical reconstruction method.}} Monte Carlo projections, test split, $n={n}$ phantoms. "
         "PSNR (dB, mean $\\pm$ s.d. over phantoms) and SSIM (\\%) against $x_\\mathrm{ref}$ inside the breast "
         "mask after a least-squares gain and offset, as in \\texttt{dataset\\_test.py}. The last column gives the mass SDNR at 25\\,\\% dose. "
-        + tune + "Table 4 gives results at 25\\,\\% dose under synthetic projections and against \\texttt{victre\\_fbp}.",
+        + tune + "Table 5 gives results at 25\\,\\% dose under synthetic projections and against \\texttt{victre\\_fbp}.",
         "tab:classical", "l" + "c" * 7,
         [r" & \multicolumn{3}{c}{PSNR (dB)} & \multicolumn{3}{c}{SSIM (\%)} & mass SDNR \\",
          r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-8}",
@@ -873,7 +873,7 @@ if need("tabS1_classical_density", EM):
         body.append("MIDRULE")
     body = body[:-1]
     write_table("tabS1_classical_density", "analysis/extra_metrics.csv",
-        "\\textbf{PSNR against $x_\\mathrm{ref}$ falls with dose for every classical reconstruction method in every density class.} The table repeats Table 3 for each density class. PSNR (dB, mean $\\pm$ s.d. over phantoms) is computed against $x_\\mathrm{ref}$ for Monte Carlo projections of the test split.",
+        "\\textbf{PSNR against $x_\\mathrm{ref}$ falls with dose for every classical reconstruction method in every density class.} The table repeats Table 4 for each density class. PSNR (dB, mean $\\pm$ s.d. over phantoms) is computed against $x_\\mathrm{ref}$ for Monte Carlo projections of the test split.",
         "tab:S1", "llccc", ["Density & Method & " + " & ".join(f"{k}\\,\\%" for k in DOSES) + r" \\"], body)
 
 # ------------------------------------------------------------ S2: geometry constants
