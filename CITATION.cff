@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or the VICTRE-Paired dataset, please cite the Data Descriptor given under preferred-citation, the dataset itself and the VICTRE sources it is derived from."
-title: "VICTRE-Paired: code for generating and validating a multi-dose Monte Carlo digital breast tomosynthesis dataset with paired reference volumes"
+title: "VICTRE-Paired: code for generating and validating a multi-dose breast tomosynthesis dataset for low-dose reconstruction, denoising and lesion detection"
 type: software
 license: MIT
 version: 1.0.0
@@ -28,10 +28,15 @@ authors:
     affiliation: "Istanbul Technical University"
 preferred-citation:
   type: article
-  title: "A multi-dose Monte Carlo digital breast tomosynthesis dataset with paired reference volumes"
-  journal: "Scientific Data"
-  status: submitted
+  title: "VICTRE-Paired: a multi-dose breast tomosynthesis dataset for low-dose reconstruction, denoising and lesion detection"
+  journal: "arXiv preprint"
   year: 2026
+  url: "https://arxiv.org/abs/2612.39259"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.39259"
+      description: "arXiv identifier"
+  notes: "Data Descriptor submitted to Scientific Data"
   authors:
     - family-names: Başak
       given-names: Yusuf Talha

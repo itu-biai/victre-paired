@@ -1,10 +1,18 @@
 # VICTRE-Paired
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.39259-b31b1b.svg)](https://arxiv.org/abs/2612.39259)
+[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-victre--paired-yellow)](https://huggingface.co/datasets/yusuf-talha/victre-paired)
+[![DOI](https://img.shields.io/badge/DOI-10.57967%2Fhf%2F12225-blue)](https://doi.org/10.57967/hf/12225)
+
 Code for **VICTRE-Paired**, a paired dataset for limited-angle digital breast tomosynthesis (DBT) reconstruction
 built from the VICTRE in silico imaging trial.
 
-> Y. T. Başak, M. O. Ünal, M. Ertaş, İ. Yıldırım. *A multi-dose Monte Carlo digital breast tomosynthesis dataset
-> with paired reference volumes.* Data Descriptor, submitted to Scientific Data (2026).
+> Y. T. Başak, M. O. Ünal, M. Ertaş, İ. Yıldırım. *VICTRE-Paired: a multi-dose breast tomosynthesis dataset for low-dose reconstruction, denoising and lesion detection.*
+> arXiv:2612.39259 (2026). Data Descriptor submitted to Scientific Data.
+
+[![VICTRE-Paired in two minutes](docs/victre_paired_overview.gif)](https://huggingface.co/datasets/yusuf-talha/victre-paired)
+
+*VICTRE-Paired in two minutes. Click the preview to watch the video with sound on Hugging Face.*
 
 - **Data:** [huggingface.co/datasets/yusuf-talha/victre-paired](https://huggingface.co/datasets/yusuf-talha/victre-paired) (CC BY 4.0), DOI [10.57967/hf/12225](https://doi.org/10.57967/hf/12225).
 - **Source:** VICTRE trial on The Cancer Imaging Archive (CC BY 3.0) and lesion locations from
@@ -63,9 +71,31 @@ written to `config.json` in the output folder.
 
 ## Citation
 
-If you use the dataset or the code, please cite the Data Descriptor above (the full reference will be added on
-publication), the dataset itself (DOI [10.57967/hf/12225](https://doi.org/10.57967/hf/12225)) and the VICTRE sources it
-is derived from. GitHub's "Cite this repository" button gives the Data Descriptor.
+If you use the dataset or the code, please cite the Data Descriptor, the dataset itself and the VICTRE sources it is
+derived from. The Data Descriptor is available on arXiv and has been submitted to Scientific Data. The journal
+reference will be added on publication. GitHub's "Cite this repository" button gives the Data Descriptor.
+
+```bibtex
+@article{basak2026victrepaired_arxiv,
+  author        = {Başak, Yusuf Talha and Ünal, Mehmet Ozan and Ertaş, Metin and Yıldırım, İsa},
+  title         = {{VICTRE-Paired}: a multi-dose breast tomosynthesis dataset for low-dose reconstruction, denoising and lesion detection},
+  journal       = {arXiv preprint arXiv:2612.39259},
+  year          = {2026},
+  eprint        = {2612.39259},
+  archivePrefix = {arXiv},
+  primaryClass  = {eess.IV},
+  url           = {https://arxiv.org/abs/2612.39259}
+}
+
+@misc{basak2026victrepaired,
+  author    = {Başak, Yusuf Talha and Ünal, Mehmet Ozan and Ertaş, Metin and Yıldırım, İsa},
+  title     = {{VICTRE-Paired}},
+  year      = {2026},
+  publisher = {Hugging Face},
+  doi       = {10.57967/hf/12225},
+  url       = {https://huggingface.co/datasets/yusuf-talha/victre-paired}
+}
+```
 
 ## Licence
 
